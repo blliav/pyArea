@@ -1,4 +1,4 @@
-title: "Detect Bad Boundaries"
+title: "Boundaries"
 tooltip: "Identify areas that have unconnected or invalid boundary loops"
 engine:
   persistent: true

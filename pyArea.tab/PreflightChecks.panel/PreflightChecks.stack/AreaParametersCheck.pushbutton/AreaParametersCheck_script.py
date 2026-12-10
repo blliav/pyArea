@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Correct area names by usage types."""
 
-__title__ = "Fix Area\nNames"
+__title__ = "Area\nParameters"
 __author__ = "Your Name"
 
 from pyrevit import revit, DB, forms, script
@@ -509,6 +509,9 @@ def _validate_and_fix_area(area_elem, catalog):
                         result.actions_taken.append("Fixed Name to '{}'".format(expected_name))
                     elif err:
                         result.actions_taken.append("Failed to fix Name: {}".format(err))
+    else:
+        result.has_issues = True
+        result.issues.append("Usage Type not defined")
     
     # Validate Usage Type Prev
     if result.usage_type_prev:

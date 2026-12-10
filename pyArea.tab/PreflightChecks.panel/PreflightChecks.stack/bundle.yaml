@@ -1,0 +1,4 @@
+layout:
+  - AreaParametersCheck
+  - BoundariesCheck
+  - HolesCheck

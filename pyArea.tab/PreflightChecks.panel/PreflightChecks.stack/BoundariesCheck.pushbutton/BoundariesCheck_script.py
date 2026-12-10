@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Detect Bad Boundaries - Identifies areas with invalid boundary loops.
+"""Boundaries Check - Identifies areas with invalid boundary loops.
 
 Checks each area's boundary segments to detect gaps where curves don't connect.
 Displays an interactive visualization window with:
@@ -8,7 +8,7 @@ Displays an interactive visualization window with:
 - Auto-detection of fixes when using trim/modify tools
 """
 
-__title__ = "Detect\nBad Boundaries"
+__title__ = "Boundaries"
 __author__ = "pyArea"
 __persistentengine__ = True
 

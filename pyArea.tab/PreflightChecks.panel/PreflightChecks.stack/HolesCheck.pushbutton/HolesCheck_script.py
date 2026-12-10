@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Fill Holes - Creates areas in gaps between existing areas.
+"""Holes Check - Creates areas in gaps between existing areas.
 
 Uses 2D polygon boolean operations to detect gaps:
 1. Convert area boundaries to 2D polygons
@@ -8,7 +8,7 @@ Uses 2D polygon boolean operations to detect gaps:
 4. Create areas at each gap's interior point
 """
 
-__title__ = "Fill\nHoles"
+__title__ = "Holes"
 __author__ = "pyArea"
 
 from pyrevit import revit, DB, forms, script
