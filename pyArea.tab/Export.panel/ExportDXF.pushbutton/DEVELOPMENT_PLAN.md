@@ -1201,7 +1201,7 @@ from Autodesk.Revit.DB.ExtensibleStorage import Schema
 ### DXF Configuration
 
 - **DXF Version:** R2010 (AutoCAD 2010 format - widely compatible)
-- **Units:** `$INSUNITS = 5` (centimeters)
+- **Units:** `$INSUNITS = 5` (centimeters); `0` (unitless) for Common, because the national robot can mis-scale the DWFX underlay when set to cm. Coordinates are in centimeters in all cases
 - **Coordinate System:** Real-world centimeters in modelspace
 - **Polylines:** All set to closed with `polyline.closed = True`
 - **Text Height:** 10.0 cm (default for all text entities)
@@ -1241,7 +1241,7 @@ from Autodesk.Revit.DB.ExtensibleStorage import Schema
 - ✅ **Coordinate Transformation Refinements (Nov 9, 2025):**
   - Proper view-to-sheet transformation using Revit's transformation matrices
   - Simplified text positioning by working directly in DXF space
-  - Set DXF units explicitly to centimeters ($INSUNITS = 5)
+  - Set DXF units explicitly to centimeters ($INSUNITS = 5), except Common (unitless, $INSUNITS = 0)
   - All polylines set to closed with `polyline.closed = True`
   - Export only exterior boundary loops for areas (ignore interior holes)
 - ✅ **Arc Export Fix (Nov 13, 2025):**

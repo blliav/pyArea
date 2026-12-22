@@ -2272,12 +2272,13 @@ if __name__ == '__main__':
             # Create DXF document
             print("\nCreating DXF document...")
             dxf_doc = ezdxf.new('R2010')  # AutoCAD 2010 format (widely compatible)
-            dxf_doc.header['$INSUNITS'] = 5  # 5 = centimeters
             dxf_doc.styles.add('Standard', font='Arial.ttf')
             msp = dxf_doc.modelspace()
             
             # Import block definitions based on municipality
             municipality = get_municipality_from_sheets(sorted_sheets)
+            # 5 = centimeters, 0 = unitless (national robot can mis-scale the DWFx underlay when set to cm)
+            dxf_doc.header['$INSUNITS'] = 0 if municipality == "Common" else 5
             blocks_dxf_filename = DXF_CONFIG[municipality].get("blocks_dxf")
             if blocks_dxf_filename:
                 blocks_dxf_path = os.path.join(script_dir, blocks_dxf_filename)
