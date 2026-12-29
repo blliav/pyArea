@@ -54,6 +54,7 @@ class ViewSelectionDialog(forms.WPFWindow):
         self.btn_ok.Click += self.on_ok_clicked
         self.btn_cancel.Click += self.on_cancel_clicked
         self.btn_select_all.Click += self.on_select_all_clicked
+        self.btn_clear_all.Click += self.on_clear_all_clicked
         self.combo_areascheme.SelectionChanged += self.on_areascheme_changed
         
         # Populate area scheme dropdown
@@ -169,6 +170,11 @@ class ViewSelectionDialog(forms.WPFWindow):
         """Select all views"""
         for checkbox in self._view_checkboxes.values():
             checkbox.IsChecked = True
+    
+    def on_clear_all_clicked(self, sender, args):
+        """Clear all views"""
+        for checkbox in self._view_checkboxes.values():
+            checkbox.IsChecked = False
     
     def on_ok_clicked(self, sender, args):
         """Handle OK button click"""

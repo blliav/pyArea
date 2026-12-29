@@ -519,6 +519,7 @@ class ViewSelectionDialog(forms.WPFWindow):
         self.btn_ok.Click += self._on_ok
         self.btn_cancel.Click += self._on_cancel
         self.btn_select_all.Click += self._on_select_all
+        self.btn_clear_all.Click += self._on_clear_all
         self.combo_areascheme.SelectionChanged += self._on_scheme_changed
         
         # Setup mode cards (ToggleButtons) to behave like a 2-option switch
@@ -608,6 +609,11 @@ class ViewSelectionDialog(forms.WPFWindow):
         for cb in self._checkboxes.values():
             cb.IsChecked = True
         self._update_views_header(len(self._checkboxes))
+    
+    def _on_clear_all(self, sender, args):
+        for cb in self._checkboxes.values():
+            cb.IsChecked = False
+        self._update_views_header(0)
     
     def _on_ok(self, sender, args):
         if self.combo_areascheme.SelectedIndex < 0:
