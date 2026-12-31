@@ -10,5 +10,5 @@ To release, see the instructions at the top of .bumpversion.toml.
 COMPATIBILITY: literals only - valid in both IronPython 2.7 and CPython 3.x.
 """
 
-__version__ = "1.0.0-beta.10"
-__release_date__ = "2026-08-02"
+__version__ = "1.0.0-beta.11"
+__release_date__ = "2026-12-31"
